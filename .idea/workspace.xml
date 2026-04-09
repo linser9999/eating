@@ -4,7 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dc52dd16-4566-46d9-9f94-62b9907f2348" name="Changes" comment="" />
+    <list default="true" id="dc52dd16-4566-46d9-9f94-62b9907f2348" name="Changes" comment="校生活订单系统传统后端业务开发完成，包括菜品管理、套餐管理、订单处理等核，业务功能，未进行AI模块业务开发">
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/config/AIConfiguration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/config/WebConfiguration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/constant/SystemConstants.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/controller/ChatHistoryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/controller/CustomerServiceController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/mapper/DishMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/entity/AddressBook.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/entity/Dish.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/entity/OrderDetail.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/entity/Orders.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/vo/DishVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/vo/MessageVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/pojo/vo/OrderVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/repository/ChatHistoryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/repository/InMemoryChatHistoryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-customer/src/main/java/com/linser/tools/DishTools.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eating-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/eating-server/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -20,19 +40,20 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "linser9999"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;linser9999&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/linser9999/eating.git",
-    "accountId": "9df21ee9-cf50-4a23-b5d8-e06ec100820f"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/linser9999/eating.git&quot;,
+    &quot;accountId&quot;: &quot;9df21ee9-cf50-4a23-b5d8-e06ec100820f&quot;
   }
-}]]></component>
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -56,6 +77,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "JUnit.EatingServerApplicationTests.contextLoads.executor": "Run",
+    "Maven.ai-customer [clean].executor": "Run",
     "Maven.eating [clean].executor": "Run",
     "Maven.eating [compile].executor": "Run",
     "Maven.eating [test].executor": "Run",
@@ -65,6 +87,8 @@
     "RequestMappingsPanelWidth0": "75",
     "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.AiCustomerApplication.executor": "Run",
     "Spring Boot.EatingServerApplication.executor": "Run",
     "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
@@ -78,7 +102,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.21724138",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
+    "settings.editor.selected.configurable": "MavenSettings",
     "settings.editor.splitter.proportion": "0.28230184",
     "vue.rearranger.settings.migration": "true"
   }
@@ -88,54 +112,52 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\project\eating\ai-customer\src\main\java\com\linser\entity\vo" />
+      <recent name="E:\project\eating\ai-customer\src\main\java\com\linser" />
+      <recent name="E:\project\eating\eating-server\src\main\java\com\ai" />
       <recent name="E:\project\eating\eating-server\src\main\java\com\linser" />
       <recent name="E:\project\eating\eating-common\src\main\java\com\linser" />
-      <recent name="E:\project\eating\eating-common\src\main\java\com\linser\context" />
-      <recent name="E:\project\eating\eating-pojo\src\main\java\com\linser" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="com" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.linser.pojo.entity" />
+      <recent name="com.linser.entity.entity" />
+      <recent name="com.ai.entity.vo" />
+      <recent name="com.ai.controller" />
       <recent name="com.linser.config" />
-      <recent name="com.linser.controller.admin" />
-      <recent name="com.linser.controller.user" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.EatingServerApplication">
-    <configuration name="EatingServerApplicationTests.contextLoads" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Spring Boot.AiCustomerApplication">
+    <configuration default="true" type="DAPConfiguration" factoryName="DAPConfiguration">
+      <option name="workingDirectory" value="$PROJECT_DIR$/eating-pojo" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="AiCustomerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="ai-customer" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.linser.AiCustomerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="EatingServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <module name="eating-server" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.EatingServerApplication" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="com.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.linser" />
-      <option name="MAIN_CLASS_NAME" value="com.linser.EatingServerApplicationTests" />
-      <option name="METHOD_NAME" value="contextLoads" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="EatingApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="eating" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.linser.EatingApplication" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="EatingServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="eating-server" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.EatingServerApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.EatingServerApplicationTests.contextLoads" />
+        <item itemvalue="Spring Boot.EatingServerApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -172,8 +194,21 @@
       <workItem from="1775478901331" duration="627000" />
       <workItem from="1775525006312" duration="2625000" />
       <workItem from="1775530324667" duration="6513000" />
-      <workItem from="1775696877638" duration="3943000" />
+      <workItem from="1775696877638" duration="6198000" />
+      <workItem from="1775704369569" duration="237000" />
+      <workItem from="1775704638661" duration="352000" />
+      <workItem from="1775705002196" duration="1189000" />
+      <workItem from="1775707804663" duration="10395000" />
     </task>
+    <task id="LOCAL-00001" summary="校生活订单系统传统后端业务开发完成，包括菜品管理、套餐管理、订单处理等核，业务功能，未进行AI模块业务开发">
+      <option name="closed" value="true" />
+      <created>1775701574905</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1775701574905</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -189,6 +224,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="校生活订单系统传统后端业务开发完成，包括菜品管理、套餐管理、订单处理等核，业务功能，未进行AI模块业务开发" />
+    <option name="LAST_COMMIT_MESSAGE" value="校生活订单系统传统后端业务开发完成，包括菜品管理、套餐管理、订单处理等核，业务功能，未进行AI模块业务开发" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

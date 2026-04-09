@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: ai-customer
+  datasource:
+    url: jdbc:mysql://localhost:3306/sky_take_out?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowPublicKeyRetrieval=true&useSSL=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Fems.lhy1
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3.5:397b-cloud
+
+server:
+  port: 8080
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.linser.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+    # 开启延迟加载（全局开关）
+    lazy-loading-enabled: true
+    # 设置延迟加载触发方式（默认任意方法调用都会触发）
+    aggressive-lazy-loading: false
+    # 设置延迟加载的触发方法（只有调用这些方法才会立即加载）
+    lazy-load-trigger-methods: toString,equals,hashCode,clone
+
+logging:
+  level:
+    org.springframework.ai: debug # AI对话的日志级别
+    com.linser: debug # 本项目的日志级别
+
