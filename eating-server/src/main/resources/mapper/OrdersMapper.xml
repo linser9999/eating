@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.linser.Mapper.OrdersMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into orders (number, status, user_id, address_book_id, order_time, checkout_time,
+            pay_method, pay_status, amount, remark, phone, address, user_name, consignee,
+            cancel_reason, rejection_reason, cancel_time, estimated_delivery_time, delivery_status,
+            delivery_time, pack_amount, tableware_number, tableware_status)
+            values (#{number}, #{status}, #{userId}, #{addressBookId}, #{orderTime}, #{checkoutTime},
+            #{payMethod}, #{payStatus}, #{amount}, #{remark}, #{phone}, #{address}, #{userName}, #{consignee},
+            #{cancelReason}, #{rejectionReason}, #{cancelTime}, #{estimatedDeliveryTime}, #{deliveryStatus},
+            #{deliveryTime}, #{packAmount}, #{tablewareNumber}, #{tablewareStatus})
+    </insert>
+
+    <update id="update" parameterType="com.linser.entity.Orders">
+        update orders
+        <set>
+            <if test="number != null">number = #{number},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="addressBookId != null">address_book_id = #{addressBookId},</if>
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="checkoutTime != null">checkout_time = #{checkoutTime},</if>
+            <if test="payMethod != null">pay_method = #{payMethod},</if>
+            <if test="payStatus != null">pay_status = #{payStatus},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="consignee != null">consignee = #{consignee},</if>
+            <if test="cancelReason != null">cancel_reason = #{cancelReason},</if>
+            <if test="rejectionReason != null">rejection_reason = #{rejectionReason},</if>
+            <if test="cancelTime != null">cancel_time = #{cancelTime},</if>
+            <if test="estimatedDeliveryTime != null">estimated_delivery_time = #{estimatedDeliveryTime},</if>
+            <if test="deliveryStatus != null">delivery_status = #{deliveryStatus},</if>
+            <if test="deliveryTime != null">delivery_time = #{deliveryTime},</if>
+            <if test="packAmount != null">pack_amount = #{packAmount},</if>
+            <if test="tablewareNumber != null">tableware_number = #{tablewareNumber},</if>
+            <if test="tablewareStatus != null">tableware_status = #{tablewareStatus},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+<!--
+这里是查询历史订单
+一对多 查询
+历史订单 对 该订单具体菜
+-->
+    <resultMap id="historyOrders" type="com.linser.entity.Orders">
+        <!-- 订单主键 -->
+        <id property="id" column="o_id"/>
+
+        <!-- 订单基本信息 -->
+        <result property="number" column="number"/>
+        <result property="status" column="status"/>
+        <result property="userId" column="user_id"/>
+        <result property="addressBookId" column="address_book_id"/>
+        <result property="orderTime" column="order_time"/>
+        <result property="checkoutTime" column="checkout_time"/>
+        <result property="payMethod" column="pay_method"/>
+        <result property="payStatus" column="pay_status"/>
+        <result property="amount" column="amount"/>
+        <result property="remark" column="remark"/>
+        <result property="phone" column="phone"/>
+        <result property="address" column="address"/>
+        <result property="userName" column="user_name"/>
+        <result property="consignee" column="consignee"/>
+        <result property="cancelReason" column="cancel_reason"/>
+        <result property="rejectionReason" column="rejection_reason"/>
+        <result property="cancelTime" column="cancel_time"/>
+        <result property="estimatedDeliveryTime" column="estimated_delivery_time"/>
+        <result property="deliveryStatus" column="delivery_status"/>
+        <result property="deliveryTime" column="delivery_time"/>
+        <result property="packAmount" column="pack_amount"/>
+        <result property="tablewareNumber" column="tableware_number"/>
+        <result property="tablewareStatus" column="tableware_status"/>
+
+        <!-- 一对多关联：订单明细列表 -->
+        <collection property="orderDetailList" ofType="com.linser.entity.OrderDetail">
+            <id property="id" column="od_id"/>
+            <result property="name" column="od_name"/>
+            <result property="orderId" column="od_order_id"/>
+            <result property="dishId" column="od_dish_id"/>
+            <result property="setmealId" column="od_setmeal_id"/>
+            <result property="dishFlavor" column="od_dish_flavor"/>
+            <result property="number" column="od_number"/>
+            <result property="amount" column="od_amount"/>
+            <result property="image" column="od_image"/>
+        </collection>
+    </resultMap>
+
+
+    <select id="pageQuery" resultMap="historyOrders">
+        select
+        o.id as o_id,
+        o.number,
+        o.status,
+        o.user_id,
+        o.address_book_id,
+        o.order_time,
+        o.checkout_time,
+        o.pay_method,
+        o.pay_status,
+        o.amount,
+        o.remark,
+        o.phone,
+        o.address,
+        o.user_name,
+        o.consignee,
+        o.cancel_reason,
+        o.rejection_reason,
+        o.cancel_time,
+        o.estimated_delivery_time,
+        o.delivery_status,
+        o.delivery_time,
+        o.pack_amount,
+        o.tableware_number,
+        o.tableware_status,
+        od.id as od_id,
+        od.name as od_name,
+        od.order_id as od_order_id,
+        od.dish_id as od_dish_id,
+        od.setmeal_id as od_setmeal_id,
+        od.dish_flavor as od_dish_flavor,
+        od.number as od_number,
+        od.amount as od_amount,
+        od.image as od_image
+        from orders o
+        left join order_detail od on o.id = od.order_id
+        <where>
+            <if test="userId != null">and o.user_id = #{userId}</if>
+            <if test="status != null">and o.status = #{status}</if>
+        </where>
+        order by o.order_time desc
+    </select>
+
+    <select id="selectById" resultMap="historyOrders">
+        select
+            o.id as o_id,
+            o.number,
+            o.status,
+            o.user_id,
+            o.address_book_id,
+            o.order_time,
+            o.checkout_time,
+            o.pay_method,
+            o.pay_status,
+            o.amount,
+            o.remark,
+            o.phone,
+            o.address,
+            o.user_name,
+            o.consignee,
+            o.cancel_reason,
+            o.rejection_reason,
+            o.cancel_time,
+            o.estimated_delivery_time,
+            o.delivery_status,
+            o.delivery_time,
+            o.pack_amount,
+            o.tableware_number,
+            o.tableware_status,
+            od.id as od_id,
+            od.name as od_name,
+            od.order_id as od_order_id,
+            od.dish_id as od_dish_id,
+            od.setmeal_id as od_setmeal_id,
+            od.dish_flavor as od_dish_flavor,
+            od.number as od_number,
+            od.amount as od_amount,
+            od.image as od_image
+        from orders o
+                 left join order_detail od on o.id = od.order_id
+        where
+            o.id = #{id}
+    </select>
+
+    <update id="cancel" parameterType="com.linser.entity.Orders">
+        update orders
+        set status = 6,
+        cancel_reason = #{cancelReason},
+        cancel_time = #{cancelTime}
+        where id = #{id}
+    </update>
+
+    <update id="rejection" parameterType="com.linser.entity.Orders">
+        update orders
+        set status = 6,
+        rejection_reason = #{rejectionReason},
+        cancel_time = #{cancelTime}
+        where id = #{id}
+    </update>
+
+
+
+    <!-- 分页条件查询订单 -->
+    <resultMap id="orderPageQueryResult" type="com.linser.entity.Orders">
+        <!-- 订单主键 -->
+        <id property="id" column="o_id"/>
+
+        <!-- 订单基本信息 -->
+        <result property="number" column="number"/>
+        <result property="status" column="status"/>
+        <result property="userId" column="user_id"/>
+        <result property="addressBookId" column="address_book_id"/>
+        <result property="orderTime" column="order_time"/>
+        <result property="checkoutTime" column="checkout_time"/>
+        <result property="payMethod" column="pay_method"/>
+        <result property="payStatus" column="pay_status"/>
+        <result property="amount" column="amount"/>
+        <result property="remark" column="remark"/>
+        <result property="phone" column="phone"/>
+        <result property="address" column="address"/>
+        <result property="userName" column="user_name"/>
+        <result property="consignee" column="consignee"/>
+        <result property="cancelReason" column="cancel_reason"/>
+        <result property="rejectionReason" column="rejection_reason"/>
+        <result property="cancelTime" column="cancel_time"/>
+        <result property="estimatedDeliveryTime" column="estimated_delivery_time"/>
+        <result property="deliveryStatus" column="delivery_status"/>
+        <result property="deliveryTime" column="delivery_time"/>
+        <result property="packAmount" column="pack_amount"/>
+        <result property="tablewareNumber" column="tableware_number"/>
+        <result property="tablewareStatus" column="tableware_status"/>
+
+        <!-- 一对多关联：订单明细列表 -->
+        <collection property="orderDetailList" ofType="com.linser.entity.OrderDetail">
+            <id property="id" column="od_id"/>
+            <result property="name" column="od_name"/>
+            <result property="orderId" column="od_order_id"/>
+            <result property="dishId" column="od_dish_id"/>
+            <result property="setmealId" column="od_setmeal_id"/>
+            <result property="dishFlavor" column="od_dish_flavor"/>
+            <result property="number" column="od_number"/>
+            <result property="amount" column="od_amount"/>
+            <result property="image" column="od_image"/>
+        </collection>
+    </resultMap>
+
+    <select id="pageQuery2" resultMap="orderPageQueryResult">
+        select
+        o.id as o_id,
+        o.number,
+        o.status,
+        o.user_id,
+        o.address_book_id,
+        o.order_time,
+        o.checkout_time,
+        o.pay_method,
+        o.pay_status,
+        o.amount,
+        o.remark,
+        o.phone,
+        o.address,
+        o.user_name,
+        o.consignee,
+        o.cancel_reason,
+        o.rejection_reason,
+        o.cancel_time,
+        o.estimated_delivery_time,
+        o.delivery_status,
+        o.delivery_time,
+        o.pack_amount,
+        o.tableware_number,
+        o.tableware_status,
+        od.id as od_id,
+        od.name as od_name,
+        od.order_id as od_order_id,
+        od.dish_id as od_dish_id,
+        od.setmeal_id as od_setmeal_id,
+        od.dish_flavor as od_dish_flavor,
+        od.number as od_number,
+        od.amount as od_amount,
+        od.image as od_image
+        from orders o
+        left join order_detail od on o.id = od.order_id
+        <where>
+            <if test="number != null and number != ''">and o.number like concat('%', #{number}, '%')</if>
+            <if test="phone != null and phone != ''">and o.phone like concat('%', #{phone}, '%')</if>
+            <if test="status != null">and o.status = #{status}</if>
+            <if test="beginTime != null">and o.order_time &gt;= #{beginTime}</if>
+            <if test="endTime != null">and o.order_time &lt;= #{endTime}</if>
+        </where>
+        order by o.order_time desc
+    </select>
+
+
+    <!-- 根据订单状态统计订单数量 -->
+    <select id="countByStatus" resultType="java.lang.Integer">
+        select count(*) from orders where status = #{status}
+    </select>
+
+    <select id="sumByMap" resultType="java.lang.Double">
+        select sum(amount) from orders
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="begin != null">
+                and order_time &gt;= #{begin}
+            </if>
+            <if test="end != null">
+                and order_time &lt;= #{end}
+            </if>
+        </where>
+    </select>
+
+    <!-- 统计所有订单数量 -->
+    <select id="countAll" resultType="java.lang.Integer">
+        select count(*) from orders
+    </select>
+
+
+    <!-- 根据时间范围统计订单数量 -->
+    <select id="countByTimeRange" resultType="java.lang.Integer">
+        select count(*) from orders
+        <where>
+            <if test="beginTime != null">and order_time &gt;= #{beginTime}</if>
+            <if test="endTime != null">and order_time &lt;= #{endTime}</if>
+        </where>
+    </select>
+
+    <!-- 根据 Map 条件统计订单数量 -->
+    <select id="countByMap" resultType="java.lang.Integer">
+        select count(*) from orders
+        <where>
+            <if test="status != null">and status = #{status}</if>
+            <if test="beginTime != null">and order_time &gt;= #{beginTime}</if>
+            <if test="endTime != null">and order_time &lt;= #{endTime}</if>
+        </where>
+    </select>
+</mapper>

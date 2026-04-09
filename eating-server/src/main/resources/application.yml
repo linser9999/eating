@@ -1,0 +1,76 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+  redis:
+    host: ${spring.redis.host}
+    port: ${spring.redis.port}
+    password: ${spring.redis.password}
+    database: ${spring.redis.database}
+  ai:
+    ollama:
+      base-url: ${sky.ai.ollama.base-url}
+      chat:
+        model: ${sky.ai.ollama.chat.model}
+
+
+
+mybatis:
+  # mapper 配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.linser.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+    # 开启延迟加载（全局开关）
+    lazy-loading-enabled: true
+    # 设置延迟加载触发方式（默认任意方法调用都会触发）
+    aggressive-lazy-loading: false
+    # 设置延迟加载的触发方法（只有调用这些方法才会立即加载）
+    lazy-load-trigger-methods: toString,equals,hashCode,clone
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+#  shop:
+#    address: ${sky.shop.address}
+#  baidu:
+#    ak: ${sky.baidu.ak}
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: itcast
+    # 设置jwt过期时间
+    admin-ttl: 720000000000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    # 设置jwt签名加密时使用的秘钥
+    user-secret-key: itheima
+    # 设置jwt过期时间
+    user-ttl: 720000000000
+    # 设置前端传递过来的令牌名称
+    user-token-name: authentication
+  alioss:
+    endpoint: ${sky.alioss.endpoint}
+    access-key-id: ${sky.alioss.access-key-id}
+    access-key-secret: ${sky.alioss.access-key-secret}
+    bucket-name: ${sky.alioss.bucket-name}
+  wechat:
+    appid: ${sky.wechat.secret}
+    secret: ${sky.wechat.secret}
+

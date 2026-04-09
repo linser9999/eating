@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.linser.Mapper.DishMapper">
+
+    <sql id="allField">
+        id, name, category_id, price, image, description, status, create_time,
+        update_time, create_user, update_user
+    </sql>
+
+    <update id="update">
+        update dish
+        <set>
+            <if test='name != null'>name = #{name},</if>
+            <if test='categoryId != null'>category_id = #{categoryId},</if>
+            <if test='price != null'>price = #{price},</if>
+            <if test='image != null'>image = #{image},</if>
+            <if test='description != null'>description = #{description},</if>
+            <if test='status != null'>status = #{status},</if>
+            <if test='updateTime != null'>update_time = #{updateTime},</if>
+            <if test='updateUser != null'>update_user = #{updateUser},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="pageQuery" resultType="Dish">
+        select
+            d.id, d.name, d.category_id, d.price, d.image, d.description, d.status, d.create_time,
+            d.update_time, d.create_user, d.update_user,
+            c.name as categoryName
+        from
+            dish d
+        left join
+            category c
+        on
+            d.category_id = c.id
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="list" resultType="com.linser.entity.Dish">
+        select <include refid="allField"></include> from dish where category_id = #{categoryId} order by name asc
+    </select>
+
+    <select id="selectById" resultType="com.linser.entity.Dish">
+        select <include refid="allField"></include> from dish where id = #{id}
+    </select>
+
+<!--
+方法一：
+* 分部查询
+* 先查改套餐的菜再根据菜查询相关口味
+-->
+<!--    <select id="listByCategoryIdAndStatus" resultType="com.linser.entity.Dish">-->
+<!--        select d.id, d.name, d.category_id, d.price, d.image, d.description, d.status, d.create_time,-->
+<!--               d.update_time, d.create_user, d.update_user,-->
+<!--               c.name as category_name-->
+<!--        from-->
+<!--            dish d-->
+<!--        left join-->
+<!--            category c-->
+<!--        on-->
+<!--            d.category_id = c.id-->
+<!--        where-->
+<!--            d.category_id = #{categoryId} and d.status = #{status}-->
+<!--        order by d.name asc-->
+<!--    </select>-->
+
+<!--
+* 方法二：
+    * 多表联查： 1对多
+    使用 collection
+-->
+    <resultMap id="dishMap" type="com.linser.entity.Dish">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="price" column="price"/>
+        <result property="image" column="image"/>
+        <result property="description" column="description"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="createUser" column="create_user"/>
+        <result property="updateUser" column="update_user"/>
+        <collection property="flavors" ofType="dishFlavor">
+            <id property="id" column="id"/>
+            <result property="dishId" column="dish_id"/>
+            <result property="name" column="name"/>
+            <result property="value" column="value"/>
+        </collection>
+    </resultMap>
+
+
+    <select id="listByCategoryIdAndStatus" resultMap="dishMap">
+        select d.id, d.name, d.category_id, d.price, d.image, d.description, d.status, d.create_time,
+               d.update_time, d.create_user, d.update_user,
+               c.name as category_name,
+               df.name, df.value
+        from
+            dish d
+        left join
+            category c
+        on
+            d.category_id = c.id
+        join
+            dish_flavor df
+        on
+            df.dish_id = d.id
+        where
+            d.category_id = #{categoryId} and d.status = #{status}
+        order by d.name asc
+    </select>
+
+
+
+<!--
+方法三：
+分布查询
+-->
+<!--    <resultMap id="dishMap" type="com.linser.entity.Dish">-->
+<!--        <id property="id" column="id"/>-->
+<!--        <result property="name" column="name"/>-->
+<!--        <result property="categoryId" column="category_id"/>-->
+<!--        <result property="price" column="price"/>-->
+<!--        <result property="image" column="image"/>-->
+<!--        <result property="description" column="description"/>-->
+<!--        <result property="status" column="status"/>-->
+<!--        <result property="createTime" column="create_time"/>-->
+<!--        <result property="updateTime" column="update_time"/>-->
+<!--        <result property="createUser" column="create_user"/>-->
+<!--        <result property="updateUser" column="update_user"/>-->
+<!--        <collection property="flavors"-->
+<!--                    select="com.linser.Mapper.DishFlavorMapper.selectByDishId"-->
+<!--                    column="d.id"/>-->
+<!--    </resultMap>-->
+
+
+<!--    <select id="listByCategoryIdAndStatus" resultMap="dishMap">-->
+<!--        select d.id, d.name, d.category_id, d.price, d.image, d.description, d.status, d.create_time,-->
+<!--               d.update_time, d.create_user, d.update_user,-->
+<!--               c.name as category_name-->
+<!--        from-->
+<!--            dish d-->
+<!--        left join-->
+<!--            category c-->
+<!--        on-->
+<!--                d.category_id = c.id-->
+<!--        where-->
+<!--            d.category_id = #{categoryId} and d.status = #{status}-->
+<!--        order by d.name asc-->
+<!--    </select>-->
+
+
+</mapper>
